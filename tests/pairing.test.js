@@ -107,6 +107,12 @@ test('dashboard navigation stays local and never starts a Manus workflow or task
   assert.equal(appJson.name, 'BRITECH-MD');
   assert.match(appJson.logo, /raw\.githubusercontent\.com\/brianndichi34\/BRITECH-MD\/main\/assets\/britech-md-avatar\.png$/);
   assert.equal(appJson.success_url, 'https://silva-orbit-zeno-776-e7a8c83126bd.herokuapp.com/#pair-code');
+  assert.equal(appJson.formation.web.quantity, 1);
+  assert.equal(appJson.formation.worker, undefined);
+  const render = fs.readFileSync(path.join(root, 'render.yaml'), 'utf8');
+  assert.match(render, /type: web/);
+  assert.match(render, /healthCheckPath: \/healthz/);
+  assert.doesNotMatch(render, /type: worker/);
 });
 
 test('session sender verifies the target number through the full paired identity', () => {
